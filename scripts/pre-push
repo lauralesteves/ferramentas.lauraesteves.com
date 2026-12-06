@@ -1,0 +1,3 @@
+#!/bin/sh
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT" && bun run lint && bun run build && bun run test || exit 1
