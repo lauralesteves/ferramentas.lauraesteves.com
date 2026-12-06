@@ -695,12 +695,14 @@ export const tools: ToolMeta[] = [
       description:
         'Calcule farinha, água, sal e fermento para o número e tamanho de pizzas.',
       glyph: 'PZ',
+      keywords: ['pizza', 'napolitana', 'fermento', 'hidratação', 'bolinha'],
     },
     {
       slug: 'fermentacao-natural',
       name: 'Fermentação natural',
       description: 'Monte a receita de pão de fermentação natural com levain.',
       glyph: 'LEV',
+      keywords: ['levain', 'sourdough', 'pão', 'fermento natural'],
     },
     {
       slug: 'hidratacao-do-pao',
@@ -708,12 +710,14 @@ export const tools: ToolMeta[] = [
       description:
         'Calcule porcentagens de padeiro, hidratação e peso total da massa.',
       glyph: 'H₂O',
+      keywords: ['porcentagem de padeiro', 'pão', 'massa', 'farinha'],
     },
     {
       slug: 'conversor-de-formas',
       name: 'Conversor de formas',
       description: 'Adapte a receita quando a forma do bolo tem outro tamanho.',
       glyph: '⌀',
+      keywords: ['bolo', 'forma', 'receita', 'assadeira'],
     },
     {
       slug: 'conversor-de-fermento',
@@ -721,42 +725,49 @@ export const tools: ToolMeta[] = [
       description:
         'Converta entre fermento fresco, seco instantâneo e seco ativo.',
       glyph: 'FER',
+      keywords: ['fermento biológico', 'fermento seco', 'levain'],
     },
     {
       slug: 'calculadora-de-tecido',
       name: 'Calculadora de tecido',
       description: 'Estime quantos metros de tecido comprar para as peças.',
       glyph: 'TEC',
+      keywords: ['costura', 'metragem', 'tecido', 'corte'],
     },
     {
       slug: 'mapa-de-mesas',
       name: 'Mapa de mesas',
       description: 'Distribua os convidados de um evento pelas mesas.',
       glyph: 'MESA',
+      keywords: ['casamento', 'convidados', 'festa', 'mesas'],
     },
     {
       slug: 'contrato-de-fotografia',
       name: 'Contrato de fotografia',
       description: 'Gere um modelo de contrato de serviço fotográfico.',
       glyph: 'DOC',
+      keywords: ['fotógrafo', 'contrato', 'casamento', 'modelo'],
     },
     {
       slug: 'peso-cubado',
       name: 'Peso cubado',
       description: 'Compare peso real e peso cubado de uma encomenda.',
       glyph: 'CUB',
+      keywords: ['frete', 'cubagem', 'correios', 'transportadora'],
     },
     {
       slug: 'carga-de-palete',
       name: 'Carga de palete',
       description: 'Calcule quantas caixas cabem em um palete e o peso total.',
       glyph: 'PLT',
+      keywords: ['pallet', 'logística', 'caixas', 'PBR'],
     },
     {
       slug: 'consumo-de-gas',
       name: 'Consumo de gás',
       description: 'Estime quanto dura um botijão de GLP e o custo por mês.',
       glyph: 'GLP',
+      keywords: ['botijão', 'GLP', 'P13', 'fogão'],
     },
     {
       slug: 'diluicao-de-drinks',
@@ -764,6 +775,7 @@ export const tools: ToolMeta[] = [
       description:
         'Calcule diluição, volume final e teor alcoólico de um drink.',
       glyph: 'ML',
+      keywords: ['coquetel', 'drink', 'teor alcoólico', 'gelo'],
     },
   ]),
 
