@@ -510,7 +510,8 @@ export const tools: ToolMeta[] = [
     {
       slug: 'psd-para-png',
       name: 'PSD para PNG',
-      description: 'Extraia a imagem composta de um arquivo do Photoshop.',
+      description:
+        'Extraia a imagem composta e as camadas de um arquivo do Photoshop.',
       glyph: 'PSD',
     },
     {
@@ -522,7 +523,8 @@ export const tools: ToolMeta[] = [
     {
       slug: 'dxf-para-pdf',
       name: 'DXF para PDF',
-      description: 'Abra um desenho CAD em DXF e exporte um PDF para imprimir.',
+      description:
+        'Abra um desenho CAD em DXF (exportado do DWG) e gere um PDF em escala.',
       glyph: 'DXF',
     },
     {
