@@ -44,6 +44,7 @@ export default function IdadeDoDominio() {
     setState({ kind: 'loading', domain });
     try {
       const info = await lookupDomain(domain, fetch, ctrl.signal);
+      if (ctrl !== controller.current) return;
       setState({ kind: 'done', info });
     } catch (error) {
       if (ctrl !== controller.current) return;
