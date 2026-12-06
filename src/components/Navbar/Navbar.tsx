@@ -15,9 +15,13 @@ export function Navbar() {
         <a
           href="/"
           onClick={onLinkClick}
-          className="gradient-text font-title text-xl font-extrabold no-underline transition-opacity hover:opacity-80 md:text-2xl"
+          aria-label={t.brand}
+          className="font-mono text-xl font-bold tracking-tight no-underline transition-opacity hover:opacity-80 md:text-2xl"
         >
-          {t.brand}
+          <span className="gradient-text">{t.brand}</span>
+          <span className="logo-cursor" aria-hidden="true">
+            _
+          </span>
         </a>
 
         <ul className="m-0 hidden list-none items-center gap-1 p-0 lg:flex">

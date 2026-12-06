@@ -81,6 +81,24 @@ h4 {
   border: 1px solid transparent;
 }
 
+/* Logo: "ferramentas_" em mono, com o sublinhado piscando como cursor. */
+.logo-cursor {
+  color: var(--color-purple);
+  animation: logo-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes logo-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-cursor {
+    animation: none;
+  }
+}
+
 .link {
   color: var(--color-cyan);
   text-decoration: none;
