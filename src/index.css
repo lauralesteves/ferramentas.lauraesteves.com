@@ -189,3 +189,11 @@ input[type="radio"] {
   cursor: not-allowed;
   opacity: 0.4;
 }
+
+/*
+ * Filhos de grid têm min-width: auto e crescem com conteúdo largo (tabelas,
+ * <pre>, textareas sem quebra), estourando a tela no celular. Zera em todo grid.
+ */
+main :where(.grid) > * {
+  min-width: 0;
+}
