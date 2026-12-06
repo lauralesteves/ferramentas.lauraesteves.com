@@ -287,30 +287,35 @@ export const tools: ToolMeta[] = [
       name: 'JSON para CSV',
       description: 'Converta uma lista JSON em CSV pronto para planilha.',
       glyph: 'JC',
+      keywords: ['excel', 'planilha', 'exportar'],
     },
     {
       slug: 'csv-para-json',
       name: 'CSV para JSON',
       description: 'Converta CSV em JSON, com cabeçalho e tipos detectados.',
       glyph: 'CJ',
+      keywords: ['planilha', 'excel', 'importar'],
     },
     {
       slug: 'minificador-de-html',
       name: 'Minificador de HTML',
       description: 'Remova espaços e comentários do HTML e veja a economia.',
       glyph: 'H−',
+      keywords: ['comprimir', 'otimizar'],
     },
     {
       slug: 'minificador-de-css',
       name: 'Minificador de CSS',
       description: 'Minifique CSS e compare o tamanho antes e depois.',
       glyph: 'C−',
+      keywords: ['comprimir', 'otimizar'],
     },
     {
       slug: 'minificador-de-javascript',
       name: 'Minificador de JavaScript',
       description: 'Minifique JavaScript no navegador e compare o tamanho.',
       glyph: 'J−',
+      keywords: ['js', 'terser', 'uglify', 'comprimir'],
     },
     {
       slug: 'validador-de-yaml',
@@ -318,18 +323,21 @@ export const tools: ToolMeta[] = [
       description:
         'Confira a sintaxe YAML e veja a linha exata de cada erro de indentação.',
       glyph: 'YML',
+      keywords: ['yml', 'docker compose', 'kubernetes'],
     },
     {
       slug: 'yaml-para-json',
       name: 'YAML para JSON',
       description: 'Converta YAML em JSON e JSON em YAML.',
       glyph: 'YJ',
+      keywords: ['yml', 'converter'],
     },
     {
       slug: 'gerador-de-robots-txt',
       name: 'Gerador de robots.txt',
       description: 'Monte um robots.txt com regras por robô e sitemap.',
       glyph: 'BOT',
+      keywords: ['seo', 'crawler', 'sitemap'],
     },
     {
       slug: 'calculadora-de-chmod',
@@ -337,6 +345,7 @@ export const tools: ToolMeta[] = [
       description:
         'Monte permissões Unix e copie em octal, simbólico e comando.',
       glyph: '755',
+      keywords: ['permissões', 'linux', 'unix'],
     },
     {
       slug: 'calculadora-de-sub-rede',
@@ -344,6 +353,7 @@ export const tools: ToolMeta[] = [
       description:
         'Calcule rede, broadcast, máscara e faixa de hosts de um IPv4.',
       glyph: 'NET',
+      keywords: ['ip', 'máscara', 'rede', 'subnet'],
     },
     {
       slug: 'calculadora-de-cidr',
@@ -351,6 +361,7 @@ export const tools: ToolMeta[] = [
       description:
         'Converta CIDR em faixa de IPs e faixa de IPs em blocos CIDR.',
       glyph: '/24',
+      keywords: ['ip', 'ipv6', 'faixa', 'subnet'],
     },
     {
       slug: 'gerador-de-utm',
@@ -358,18 +369,21 @@ export const tools: ToolMeta[] = [
       description:
         'Monte uma URL de campanha com source, medium, campaign e content.',
       glyph: 'UTM',
+      keywords: ['google analytics', 'campanha', 'marketing'],
     },
     {
       slug: 'gerador-de-csp',
       name: 'Gerador de cabeçalho CSP',
       description: 'Monte um Content-Security-Policy diretiva por diretiva.',
       glyph: 'CSP',
+      keywords: ['segurança', 'content security policy', 'xss'],
     },
     {
       slug: 'testador-de-jsonpath',
       name: 'Testador de JSONPath',
       description: 'Teste expressões JSONPath em um JSON e veja os resultados.',
       glyph: '$.',
+      keywords: ['json', 'consulta', 'query'],
     },
     {
       slug: 'conversor-de-delimitador-csv',
@@ -377,12 +391,14 @@ export const tools: ToolMeta[] = [
       description:
         'Troque vírgula, ponto e vírgula, tab ou barra vertical sem quebrar aspas.',
       glyph: ';,',
+      keywords: ['ponto e vírgula', 'excel', 'tsv'],
     },
     {
       slug: 'gerador-de-hreflang',
       name: 'Gerador de tags hreflang',
       description: 'Gere tags hreflang para páginas em vários idiomas.',
       glyph: 'LANG',
+      keywords: ['seo', 'idiomas', 'internacional'],
     },
     {
       slug: 'gerador-de-redirect-nginx',
@@ -390,6 +406,7 @@ export const tools: ToolMeta[] = [
       description:
         'Transforme uma lista de URLs em regras de redirect do Nginx.',
       glyph: '301',
+      keywords: ['301', 'redirecionamento', 'servidor'],
     },
   ]),
 
