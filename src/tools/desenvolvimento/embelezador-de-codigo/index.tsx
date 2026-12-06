@@ -12,8 +12,8 @@ import {
   type Language,
 } from './lib';
 
-// biome-ignore lint/suspicious/noTemplateCurlyInString: o exemplo é código JavaScript com template string
 const EXAMPLE =
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: o exemplo é código JavaScript com template string
   "const pedidos=[{id:1,cliente:'Ana',total:129.9},{id:2,cliente:'Bruno',total:59.5}];function totalGeral(lista){return lista.reduce((soma,p)=>soma+p.total,0)}console.log(`Total: R$ ${totalGeral(pedidos).toFixed(2)}`)";
 
 const EXT: Record<Language, string> = {
