@@ -43,7 +43,8 @@ A Calculadora de CR guarda as disciplinas no `localStorage`, que fica só no seu
 | App | React 19, TypeScript, Vite, Tailwind v4 |
 | Ferramentas | bun, Biome, Vitest |
 | Fontes | Montserrat (títulos) e Roboto (texto), via Fontsource |
-| Hospedagem | Site estático (S3 + CloudFront, como os outros sites da família) |
+| Hospedagem | S3 + CloudFront (OAC, HTTP/3), DNS no Route53, certificado ACM |
+| CI/CD | GitHub Actions |
 
 ## Arquitetura
 
@@ -194,6 +195,8 @@ src/
       _shared/      helpers da categoria
       <slug>/       index.tsx, lib.ts, lib.test.ts
 docs/               guia para criar uma ferramenta
+infra/              CloudFormation (bucket, CloudFront, headers, DNS)
+.github/workflows/  build nos PRs, deploy na main
 scripts/            pre-push e gerador de placeholders
 public/             favicon, manifest, robots.txt
 ```
@@ -204,7 +207,7 @@ Precisa de [bun](https://bun.sh).
 
 ```bash
 make init     # instala dependências e o pre-push hook
-make server   # Vite em http://localhost:5009
+make dev      # Vite em http://localhost:5009
 make test     # Vitest
 make check    # Biome (lint + formato)
 make build    # tsc + build de produção em dist/
@@ -218,4 +221,29 @@ Ideias de ferramentas e correções são bem-vindas, por issue ou PR. O passo a 
 
 ## Deploy
 
-Em definição: site estático em S3 + CloudFront, com o mesmo padrão de `notas.lauraesteves.com`.
+Site estático em `us-east-1`: bucket S3 privado, lido pelo CloudFront via OAC. Uma CloudFront Function manda toda URL sem extensão (`/`, `/formatador-de-json`) para o `index.html`, e a SPA resolve a rota.
+
+O CloudFront também envia os headers de segurança: HSTS, `X-Frame-Options`, `Permissions-Policy` e uma CSP que só libera o próprio site, com duas folgas:
+
+- `connect-src https:`, porque a Idade do domínio consulta o RDAP e o `rdap.org` redireciona para o servidor de cada registro.
+- `data:` e `blob:`, para prévias, arquivos gerados e workers.
+
+Assets com hash vão com cache de um ano (`immutable`); HTML, manifest, favicon e imagem Open Graph, com uma hora.
+
+**Primeira vez**
+
+1. `cp infra/.env.example infra/.env.prod` e preencha `CERTIFICATE_ARN` (o certificado de `*.lauraesteves.com` em us-east-1) e `HOSTED_ZONE_ID`.
+2. `make infra`: cria bucket, CloudFront, Function, headers e os registros A/AAAA. Mostra o `DistributionId` no fim.
+3. `make deploy`: build, `s3 sync` e invalidação do CloudFront.
+
+**Depois**
+
+Todo push na `main` roda o workflow `Build & Deploy`, que faz lint, testes, build e o mesmo deploy do `make deploy`. Mudanças só em Markdown, `docs/` ou `infra/` não disparam deploy. PRs rodam o workflow `Build`.
+
+Secrets do repositório:
+
+| Secret | Para quê |
+|-|-|
+| `AWS_ACCESS_KEY_ID` | Credencial com acesso ao bucket e à invalidação |
+| `AWS_SECRET_ACCESS_KEY` | Idem |
+| `CLOUDFRONT_DISTRIBUTION_ID` | Distribuição a invalidar (output `DistributionId` do `make infra`) |
