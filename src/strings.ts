@@ -50,7 +50,5 @@ export const strings = {
     name: 'Laura Esteves',
     tagline: 'Mais um site de extrema utilidade pública',
     madeWith: 'Feito com ❤️ e ☕️ por',
-    privacy:
-      'Tudo roda no navegador. A única exceção é a Idade do domínio, que consulta o serviço público RDAP com o domínio digitado.',
   },
 } as const;

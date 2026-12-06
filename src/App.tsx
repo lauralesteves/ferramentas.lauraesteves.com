@@ -20,7 +20,7 @@ export default function App() {
         Pular para o conteúdo
       </a>
       <Navbar />
-      <main id="conteudo" className="flex-1 pt-16">
+      <main id="conteudo" className="flex-1 pt-16 pb-24">
         {slug === '' ? (
           <Home />
         ) : tool ? (
