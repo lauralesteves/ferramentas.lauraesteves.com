@@ -193,7 +193,7 @@ export const tools: ToolMeta[] = [
       slug: 'base64',
       name: 'Base64',
       description:
-        'Codifique e decodifique texto em Base64, inclusive URL-safe.',
+        'Codifique e decodifique texto e arquivos em Base64, inclusive URL-safe.',
       glyph: '64',
     },
     {
@@ -233,7 +233,7 @@ export const tools: ToolMeta[] = [
       slug: 'gerador-de-hash',
       name: 'Gerador de hash',
       description:
-        'Calcule SHA-1, SHA-256, SHA-384, SHA-512 e MD5 de um texto.',
+        'Calcule MD5, SHA-1, SHA-256, SHA-384, SHA-512 e HMAC de textos e arquivos.',
       glyph: '#',
     },
     {
@@ -272,7 +272,8 @@ export const tools: ToolMeta[] = [
     {
       slug: 'codificador-de-html',
       name: 'Codificador de HTML',
-      description: 'Escape e desescape entidades HTML.',
+      description:
+        'Escape e desescape entidades HTML ou extraia só o texto de um HTML.',
       glyph: '&;',
     },
     {
