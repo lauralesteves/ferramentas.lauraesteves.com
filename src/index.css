@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* Paleta da família lauraesteves.dev / notas: fundo escuro, gradiente ciano → roxo. */
+@theme {
+  --color-bg: #0f0f1a;
+  --color-surface: #1a1a2e;
+  --color-surface-2: #222238;
+  --color-line: #2a2a44;
+  --color-text: #e7ecf2;
+  --color-muted: #8a8fa3;
+  --color-cyan: #00f0f9;
+  --color-purple: #a955ff;
+  --color-green: #22c55e;
+  --color-amber: #f59e0b;
+  --color-danger: #ff6b8b;
+
+  --font-title:
+    "Montserrat Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    "Roboto Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-bg);
+  color: var(--color-text);
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(
+      70% 40rem at 50% 0%,
+      rgb(169 85 255 / 0.12),
+      transparent 70%
+    ),
+    var(--color-bg);
+  background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-purple) 45%, transparent);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-border {
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    linear-gradient(90deg, var(--color-cyan), var(--color-purple)) border-box;
+  border: 1px solid transparent;
+}
+
+.link {
+  color: var(--color-cyan);
+  text-decoration: none;
+  transition: opacity 120ms ease;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Controles de formulário compartilhados pelas ferramentas. */
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.625rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  transition: border-color 120ms ease;
+}
+
+.input:hover {
+  border-color: color-mix(in srgb, var(--color-cyan) 40%, var(--color-line));
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-cyan);
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+textarea.input {
+  min-height: 10rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select.input {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238a8fa3'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1.25rem;
+}
+
+input[type="range"] {
+  accent-color: var(--color-cyan);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-purple);
+  width: 1rem;
+  height: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: 0.625rem;
+  padding: 0 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    opacity 120ms ease,
+    transform 80ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-purple));
+  color: var(--color-bg);
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.btn-ghost {
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
