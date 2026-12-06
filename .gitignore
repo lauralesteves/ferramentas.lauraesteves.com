@@ -10,3 +10,4 @@ coverage/
 .vscode/
 .claude/worktrees/
 .claude/settings.local.json
+*.tsbuildinfo
