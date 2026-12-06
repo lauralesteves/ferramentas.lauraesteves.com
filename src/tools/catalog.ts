@@ -397,32 +397,39 @@ export const tools: ToolMeta[] = [
       slug: 'gerador-de-qr-code',
       name: 'Gerador de QR Code',
       description:
-        'Gere QR codes de links, textos, Wi-Fi e Pix e baixe em PNG ou SVG.',
+        'Gere QR codes de links, textos, Wi-Fi, e-mail, telefone e Pix e baixe em PNG ou SVG.',
       glyph: 'QR',
+      keywords: ['pix', 'br code', 'wifi', 'qrcode', 'copia e cola'],
     },
     {
       slug: 'seletor-de-cores',
       name: 'Seletor de cores',
-      description: 'Escolha uma cor e copie em HEX, RGB e HSL.',
+      description:
+        'Escolha uma cor, copie em HEX, RGB, HSL ou OKLCH e veja o contraste.',
       glyph: '◉',
+      keywords: ['color picker', 'conta-gotas', 'wcag', 'oklch'],
     },
     {
       slug: 'gerador-de-favicon',
       name: 'Gerador de favicon',
-      description: 'Crie favicons a partir de uma imagem, letra ou emoji.',
+      description:
+        'Crie favicon.ico, PNGs e manifest a partir de uma imagem, letra ou emoji.',
       glyph: 'ICO',
+      keywords: ['ico', 'apple-touch-icon', 'webmanifest', 'pwa'],
     },
     {
       slug: 'hex-para-rgb',
       name: 'HEX para RGB',
-      description: 'Converta cores entre HEX, RGB e HSL.',
+      description: 'Converta cores entre HEX, RGB, HSL e OKLCH.',
       glyph: 'RGB',
+      keywords: ['hex', 'rgb', 'hsl', 'oklch', 'contraste'],
     },
     {
       slug: 'gerador-de-gradiente-css',
       name: 'Gerador de gradiente CSS',
-      description: 'Monte um gradiente visualmente e copie o CSS.',
+      description: 'Monte um gradiente linear, radial ou cônico e copie o CSS.',
       glyph: 'GR',
+      keywords: ['linear-gradient', 'degradê'],
     },
     {
       slug: 'calculadora-de-proporcao',
@@ -434,14 +441,18 @@ export const tools: ToolMeta[] = [
     {
       slug: 'gerador-de-paleta-de-cores',
       name: 'Gerador de paleta de cores',
-      description: 'Gere paletas harmônicas a partir de uma cor base.',
+      description:
+        'Gere paletas harmônicas a partir de uma cor base e copie como CSS.',
       glyph: 'PAL',
+      keywords: ['complementar', 'análoga', 'tríade', 'monocromática'],
     },
     {
       slug: 'px-para-rem',
       name: 'PX para REM',
-      description: 'Converta pixels em rem e rem em pixels.',
+      description:
+        'Converta pixels em rem e rem em pixels, até um trecho de CSS inteiro.',
       glyph: 'REM',
+      keywords: ['px', 'rem', 'em', 'css'],
     },
   ]),
 
@@ -809,8 +820,10 @@ export const tools: ToolMeta[] = [
     {
       slug: 'nomes-de-rpg',
       name: 'Nomes de RPG',
-      description: 'Gere nomes de personagens de fantasia por raça e estilo.',
+      description:
+        'Gere nomes de personagens de fantasia por raça, gênero e estilo.',
       glyph: 'RPG',
+      keywords: ['elfo', 'anão', 'orc', 'personagem', 'fantasia'],
     },
   ]),
 ];
