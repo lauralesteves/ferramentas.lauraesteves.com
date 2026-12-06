@@ -21,9 +21,22 @@ export function loadPdfJs(): Promise<PdfJs> {
 export type PdfDocument = Awaited<ReturnType<PdfJs['getDocument']>['promise']>;
 
 /** Abre um PDF a partir dos bytes. Copia o buffer porque o pdf.js o transfere ao worker. */
-export async function openPdf(bytes: ArrayBuffer): Promise<PdfDocument> {
+export async function openPdf(
+  bytes: ArrayBuffer,
+  password?: string,
+): Promise<PdfDocument> {
   const pdfjs = await loadPdfJs();
-  return pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)) }).promise;
+  return pdfjs.getDocument({
+    data: new Uint8Array(bytes.slice(0)),
+    password,
+  }).promise;
+}
+
+/** Diz se o erro é de senha: 'pedir' (falta senha) ou 'errada'. */
+export function passwordProblem(error: unknown): 'pedir' | 'errada' | null {
+  const err = error as { name?: string; code?: number };
+  if (err?.name !== 'PasswordException') return null;
+  return err.code === 2 ? 'errada' : 'pedir';
 }
 
 /** Libera o worker e a memória do documento. */
