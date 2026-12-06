@@ -3,7 +3,7 @@ CLOUDFRONT_DISTRIBUTION_ID ?= $(shell aws cloudfront list-distributions --query 
 
 export AWS_PAGER :=
 
-.PHONY: init server build test check format stubs clean
+.PHONY: init dev build test check format stubs deploy infra clean
 
 ## Instala dependências e o hook de pre-push
 init:
@@ -12,7 +12,7 @@ init:
 	chmod +x .git/hooks/pre-push
 
 ## Servidor de desenvolvimento (http://localhost:5009)
-server:
+dev:
 	bun dev
 
 ## Build do site
@@ -34,6 +34,36 @@ format:
 ## Cria placeholders para ferramentas novas do catálogo
 stubs:
 	bun scripts/gen-stubs.ts
+
+## Build + deploy para o S3 + invalidação do CloudFront
+deploy: build
+	@echo "Deploying to s3://$(S3_BUCKET)..."
+	aws s3 sync dist/ s3://$(S3_BUCKET) \
+		--delete \
+		--cache-control "public, max-age=31536000, immutable" \
+		--exclude "*.html" \
+		--exclude "robots.txt" \
+		--exclude "site.webmanifest" \
+		--exclude "favicon.svg" \
+		--exclude "og.webp"
+	aws s3 sync dist/ s3://$(S3_BUCKET) \
+		--delete \
+		--cache-control "public, max-age=3600" \
+		--exclude "*" \
+		--include "*.html" \
+		--include "robots.txt" \
+		--include "site.webmanifest" \
+		--include "favicon.svg" \
+		--include "og.webp"
+	@echo "Invalidating CloudFront cache..."
+	aws cloudfront create-invalidation \
+		--distribution-id $(CLOUDFRONT_DISTRIBUTION_ID) \
+		--paths "/*"
+	@echo "Deploy complete!"
+
+## Bucket, CloudFront e DNS (infra/.env.prod)
+infra:
+	$(MAKE) -C infra frontend
 
 ## Limpar build
 clean:
