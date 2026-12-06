@@ -76,12 +76,14 @@ export const tools: ToolMeta[] = [
       description:
         'Conte palavras, caracteres, frases, parágrafos e tempo de leitura.',
       glyph: 'W#',
+      keywords: ['tempo de leitura', 'frases', 'parágrafos'],
     },
     {
       slug: 'numero-por-extenso',
       name: 'Número por extenso',
       description: 'Escreva números, decimais e valores em reais por extenso.',
       glyph: '123',
+      keywords: ['cheque', 'valor por extenso', 'reais', 'ordinal'],
     },
     {
       slug: 'contador-de-caracteres',
@@ -89,6 +91,7 @@ export const tools: ToolMeta[] = [
       description:
         'Conte caracteres com e sem espaços e confira limites de redes sociais.',
       glyph: '#C',
+      keywords: ['twitter', 'x', 'sms', 'instagram', 'seo', 'limite'],
     },
     {
       slug: 'algarismos-romanos',
@@ -109,6 +112,7 @@ export const tools: ToolMeta[] = [
       description:
         'Converta texto para MAIÚSCULAS, minúsculas, Título, camelCase e mais.',
       glyph: 'Aa',
+      keywords: ['caixa alta', 'camelcase', 'snake_case'],
     },
     {
       slug: 'legibilidade-do-texto',
@@ -116,6 +120,7 @@ export const tools: ToolMeta[] = [
       description:
         'Meça a facilidade de leitura com o índice Flesch adaptado ao português.',
       glyph: 'FL',
+      keywords: ['flesch', 'leitura', 'clareza'],
     },
     {
       slug: 'comparador-de-textos',
@@ -123,6 +128,7 @@ export const tools: ToolMeta[] = [
       description:
         'Compare dois textos linha a linha e destaque o que entrou, saiu ou mudou.',
       glyph: '±',
+      keywords: ['diff', 'diferença', 'comparar'],
     },
     {
       slug: 'gerador-de-lorem-ipsum',
@@ -144,6 +150,7 @@ export const tools: ToolMeta[] = [
       description:
         'Transforme títulos ou listas inteiras em slugs limpos para URL.',
       glyph: '/s',
+      keywords: ['url', 'permalink', 'seo'],
     },
     {
       slug: 'gerador-de-tabela-markdown',
@@ -157,6 +164,7 @@ export const tools: ToolMeta[] = [
       description:
         'Gere e confira meta descrições para várias páginas de uma vez.',
       glyph: 'META',
+      keywords: ['seo', 'meta description', 'csv'],
     },
   ]),
 
