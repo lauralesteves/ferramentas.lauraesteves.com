@@ -46,6 +46,7 @@ export const strings = {
     dropFile: 'Arraste um arquivo aqui ou clique para escolher',
     dropFiles: 'Arraste arquivos aqui ou clique para escolher',
   },
+  githubCorner: 'Ver o código no GitHub',
   footer: {
     name: 'Laura Esteves',
     tagline: 'Mais um site de extrema utilidade pública',

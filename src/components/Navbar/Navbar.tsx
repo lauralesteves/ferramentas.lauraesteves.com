@@ -11,7 +11,7 @@ export function Navbar() {
       aria-label="Principal"
       className="fixed top-0 right-0 left-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur-sm"
     >
-      <div className="relative mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 sm:px-6">
+      <div className="relative mx-auto flex max-w-6xl items-center gap-6 py-3 pr-[96px] pl-4 sm:pl-6 2xl:pr-6">
         <a
           href="/"
           onClick={onLinkClick}

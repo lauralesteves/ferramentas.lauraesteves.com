@@ -1,4 +1,5 @@
 import { Footer } from './components/Footer/Footer';
+import { GithubCorner } from './components/GithubCorner/GithubCorner';
 import { Home } from './components/Home/Home';
 import { Navbar } from './components/Navbar/Navbar';
 import { NotFound } from './components/NotFound/NotFound';
@@ -20,6 +21,7 @@ export default function App() {
         Pular para o conteúdo
       </a>
       <Navbar />
+      <GithubCorner />
       <main id="conteudo" className="flex-1 pt-16 pb-24">
         {slug === '' ? (
           <Home />
