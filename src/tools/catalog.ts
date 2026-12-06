@@ -441,8 +441,18 @@ export const tools: ToolMeta[] = [
     {
       slug: 'redimensionar-imagem',
       name: 'Redimensionar imagem',
-      description: 'Mude o tamanho de uma imagem em pixels ou porcentagem.',
+      description:
+        'Mude o tamanho de imagens em pixels ou porcentagem, em lote, mantendo a proporção.',
       glyph: '↔',
+      keywords: [
+        'resize',
+        'redimensionar',
+        'tamanho',
+        'pixels',
+        'diminuir foto',
+        'aumentar imagem',
+        'lote',
+      ],
     },
     {
       slug: 'comprimir-imagem',
@@ -450,24 +460,46 @@ export const tools: ToolMeta[] = [
       description:
         'Comprima JPEG ou WebP com controle de qualidade e comparação de tamanho.',
       glyph: 'KB',
+      keywords: [
+        'compress',
+        'comprimir',
+        'reduzir tamanho',
+        'otimizar',
+        'kb',
+        'jpeg',
+        'webp',
+        'lote',
+      ],
     },
     {
       slug: 'jpg-para-png',
       name: 'JPG para PNG',
-      description: 'Converta imagens JPG em PNG.',
+      description:
+        'Converta imagens JPG em PNG sem perdas, uma ou várias de uma vez.',
       glyph: 'PNG',
+      keywords: ['jpeg', 'png', 'converter', 'conversor', 'lote'],
     },
     {
       slug: 'png-para-jpg',
       name: 'PNG para JPG',
       description: 'Converta PNG em JPG com qualidade e cor de fundo.',
       glyph: 'JPG',
+      keywords: [
+        'png',
+        'jpeg',
+        'jpg',
+        'converter',
+        'transparência',
+        'fundo',
+        'lote',
+      ],
     },
     {
       slug: 'webp-para-jpg',
       name: 'WebP para JPG',
       description: 'Converta imagens WebP em JPG compatível com tudo.',
       glyph: 'WBP',
+      keywords: ['webp', 'jpeg', 'jpg', 'converter', 'conversor', 'lote'],
     },
     {
       slug: 'juntar-pdf',
@@ -485,14 +517,33 @@ export const tools: ToolMeta[] = [
       slug: 'recortar-imagem',
       name: 'Recortar imagem',
       description:
-        'Recorte uma imagem em coordenadas exatas ou proporções comuns.',
+        'Recorte uma imagem arrastando a seleção, em coordenadas exatas ou proporções comuns.',
       glyph: '⌗',
+      keywords: [
+        'crop',
+        'cortar',
+        'recortar',
+        'proporção',
+        '1:1',
+        '16:9',
+        'instagram',
+      ],
     },
     {
       slug: 'svg-para-png',
       name: 'SVG para PNG',
-      description: 'Converta SVG em PNG em qualquer tamanho.',
+      description:
+        'Converta SVG (arquivo ou código colado) em PNG em qualquer tamanho.',
       glyph: 'SVG',
+      keywords: [
+        'svg',
+        'png',
+        'vetor',
+        'rasterizar',
+        'ícone',
+        'converter',
+        'escala',
+      ],
     },
     {
       slug: 'imagem-para-base64',
@@ -500,6 +551,15 @@ export const tools: ToolMeta[] = [
       description:
         'Transforme uma imagem em data URI Base64 pronta para CSS ou HTML.',
       glyph: 'B64',
+      keywords: [
+        'base64',
+        'data uri',
+        'dataurl',
+        'css',
+        'html',
+        'embutir',
+        'svg',
+      ],
     },
     {
       slug: 'visualizador-de-csv',
