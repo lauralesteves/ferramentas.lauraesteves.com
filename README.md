@@ -106,8 +106,10 @@ Quase toda ferramenta desse tipo é uma conta, uma conversão de formato ou uma 
 
 Tudo parte de `src/tools/catalog.ts`: a lista das 6 categorias e das 100 ferramentas, cada uma com `slug`, nome, descrição, categoria, glifo do card e palavras-chave para a busca.
 
-- A home lê o catálogo para montar as seções, a contagem e a busca. A busca ignora acentos e maiúsculas e olha nome, descrição e palavras-chave.
-- O roteador é mínimo, sobre a History API (`src/lib/router.ts`): `/` é a home e `/<slug>` é a ferramenta. Slug fora do catálogo cai no 404.
+- A home lê o catálogo para montar as seções, a contagem, a busca e os chips de categoria (**Todas** + as 6 categorias, com a contagem da busca atual). Busca e categoria se combinam e ficam na URL (`/?q=pdf&categoria=arquivos`), atualizada com `replaceState` enquanto se digita, então o link pode ser compartilhado e voltar/avançar funciona. Links antigos `/#<categoria>` viram o mesmo filtro. O atalho `/` foca a busca da home.
+- A busca ignora acentos e maiúsculas, exige todas as palavras e ordena por pontuação (`src/components/Home/search.ts`): nome que começa com o termo, palavra do nome que começa com o termo, termo no nome, nas palavras-chave e, por último, na descrição ou no slug.
+- A navbar (e o menu mobile) tem uma busca global em todas as páginas, no padrão ARIA combobox: até 8 sugestões ordenadas pela mesma pontuação, setas para escolher, `Enter` abre, `Esc` fecha e a última opção leva para `/?q=…` na home. `/` (fora da home) e `Ctrl+K` / `Cmd+K` focam o campo. Tudo local, a partir do catálogo.
+- O roteador é mínimo, sobre a History API (`src/lib/router.ts`): `/` é a home e `/<slug>` é a ferramenta. Slug fora do catálogo cai no 404. Ele também expõe `location.search` (`useSearch`, `replaceSearch`) para a busca da home.
 - `usePageMeta` troca título, descrição, Open Graph e `canonical` a cada rota.
 - A página da ferramenta desenha trilha, título, descrição, nota de privacidade e ferramentas relacionadas da mesma categoria. O componente da ferramenta só desenha o corpo.
 
@@ -182,12 +184,12 @@ src/
   strings.ts        textos da interface (pt-BR)
   config.ts         URLs do site, da Laura e do repositório
   components/
-    Home/           hero, busca e seções por categoria
+    Home/           hero, busca, chips de categoria e seções por categoria
     ToolPage/       página de ferramenta e carregamento sob demanda
-    Navbar/         menu, menu mobile e redes sociais
+    Navbar/         menu, menu mobile, busca global e redes sociais
     Footer/         rodapé fixo da família
     ui/             kit de componentes das ferramentas
-  hooks/            usePageMeta
+  hooks/            usePageMeta, useSearchShortcuts
   lib/              router, format, download
   tools/
     catalog.ts      categorias e ferramentas
