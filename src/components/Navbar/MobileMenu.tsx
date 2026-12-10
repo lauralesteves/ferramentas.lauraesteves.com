@@ -1,8 +1,10 @@
-import { type MouseEvent, useState } from 'react';
+import type { MouseEvent, Ref } from 'react';
 import { onLinkClick } from '../../lib/router';
 import { strings as t } from '../../strings';
 import { categories } from '../../tools/catalog';
+import { homeHref } from '../Home/filters';
 import { SocialIcons } from './SocialIcons';
+import { ToolSearch } from './ToolSearch';
 
 function HamburgerIcon() {
   return (
@@ -40,8 +42,15 @@ function CloseIcon() {
   );
 }
 
-export function MobileMenu() {
-  const [isOpen, setIsOpen] = useState(false);
+interface Props {
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** Campo da busca do menu, para o atalho `/` / `Ctrl+K` focar. */
+  searchRef?: Ref<HTMLInputElement>;
+}
+
+export function MobileMenu({ isOpen, onOpenChange, searchRef }: Props) {
+  const setIsOpen = onOpenChange;
 
   const follow = (event: MouseEvent<HTMLAnchorElement>) => {
     setIsOpen(false);
@@ -67,6 +76,12 @@ export function MobileMenu() {
         className="absolute top-full right-0 left-0 border-b border-line bg-bg/95 backdrop-blur-sm"
       >
         <div className="flex flex-col gap-4 px-6 py-5">
+          <ToolSearch
+            id="busca-menu"
+            inline
+            inputRef={searchRef}
+            onNavigate={() => setIsOpen(false)}
+          />
           <p className="text-xs uppercase tracking-wide text-muted">
             {t.menu.categories}
           </p>
@@ -74,7 +89,8 @@ export function MobileMenu() {
             {categories.map((category) => (
               <li key={category.id}>
                 <a
-                  href={`/#${category.id}`}
+                  href={homeHref({ categoria: category.id })}
+                  data-scroll-to="todas"
                   onClick={follow}
                   className="block rounded-lg border border-line px-3 py-2 text-sm text-text hover:border-cyan hover:text-cyan"
                 >

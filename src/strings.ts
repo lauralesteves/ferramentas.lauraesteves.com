@@ -13,9 +13,31 @@ export const strings = {
     count: (n: number) => (n === 1 ? '1 ferramenta' : `${n} ferramentas`),
     searchLabel: 'Buscar uma ferramenta',
     searchPlaceholder: 'Buscar: json, pdf, senha, café…',
-    showing: (shown: number, total: number) =>
-      `Mostrando ${shown} de ${total} ferramentas`,
+    showing: (shown: number, total: number, category?: string) =>
+      `Mostrando ${shown} de ${total} ferramentas${category ? ` em ${category}` : ''}`,
     empty: 'Nenhuma ferramenta encontrada. Tente outra palavra.',
+    filterLabel: 'Filtrar por categoria',
+    allCategories: 'Todas',
+    emptyInCategory: (category: string, others: number) =>
+      `Nada em ${category}. Há ${others} ${
+        others === 1 ? 'resultado' : 'resultados'
+      } em outras categorias.`,
+    seeAllCategories: 'Ver em todas as categorias',
+    clearFilters: 'Limpar filtros',
+  },
+  search: {
+    label: 'Buscar ferramenta',
+    placeholder: 'Buscar ferramenta…',
+    suggestions: 'Sugestões',
+    seeAll: (query: string) => `Ver todos os resultados para "${query}"`,
+    none: 'Nenhuma ferramenta encontrada.',
+    status: (n: number) =>
+      n === 0
+        ? 'Nenhuma sugestão.'
+        : n === 1
+          ? '1 sugestão. Use as setas para escolher.'
+          : `${n} sugestões. Use as setas para escolher.`,
+    shortcut: 'Atalhos: / ou Ctrl+K',
   },
   menu: {
     open: 'Abrir menu',

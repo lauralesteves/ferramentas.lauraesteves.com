@@ -46,7 +46,8 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
         </a>
         <span aria-hidden="true"> / </span>
         <a
-          href={`/#${tool.category}`}
+          href={`/?categoria=${tool.category}`}
+          data-scroll-to="todas"
           onClick={onLinkClick}
           className="hover:text-cyan"
         >

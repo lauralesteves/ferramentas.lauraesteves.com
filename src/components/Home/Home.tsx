@@ -1,8 +1,22 @@
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import {
+  getNavigationType,
+  replaceSearch,
+  scrollToId,
+  useHash,
+  useSearch,
+} from '../../lib/router';
 import { strings as t } from '../../strings';
-import { categories, tools } from '../../tools/catalog';
-import { matchesQuery } from './search';
+import { type CategoryId, categories, tools } from '../../tools/catalog';
+import { CategoryChips } from './CategoryChips';
+import {
+  type HomeFilters,
+  isLegacyCategoryHash,
+  parseFilters,
+  serializeFilters,
+} from './filters';
+import { countByCategory, searchTools } from './search';
 import { ToolCard } from './ToolCard';
 
 const HOME_DESCRIPTION =
@@ -13,12 +27,58 @@ const positions = new Map(tools.map((tool, i) => [tool.slug, i + 1]));
 
 export function Home() {
   usePageMeta(t.siteName, HOME_DESCRIPTION, '/');
-  const [query, setQuery] = useState('');
-
-  const filtered = useMemo(
-    () => tools.filter((tool) => matchesQuery(tool, query)),
-    [query],
+  const search = useSearch();
+  const hash = useHash();
+  const [filters, setFilters] = useState<HomeFilters>(() =>
+    parseFilters(window.location.search, window.location.hash),
   );
+  const { q: query, categoria } = filters;
+  /** Último `?…` escrito pela própria home, para não reler o que acabou de escrever. */
+  const written = useRef<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // URL → estado: ao abrir um link, ao voltar/avançar e nos links `/#<categoria>` antigos.
+  useLayoutEffect(() => {
+    const legacy = isLegacyCategoryHash(hash);
+    if (search === written.current && !legacy) return;
+    const next = parseFilters(search, hash);
+    const scroll =
+      written.current === null &&
+      next.categoria !== null &&
+      getNavigationType() !== 'pop';
+    setFilters(next);
+    const canonical = serializeFilters(next);
+    written.current = canonical;
+    if (legacy || canonical !== search) replaceSearch(canonical);
+    if (scroll) scrollToId('todas');
+  }, [search, hash]);
+
+  // Estado → URL, sem encher o histórico.
+  const update = (next: HomeFilters) => {
+    setFilters(next);
+    const serialized = serializeFilters(next);
+    written.current = serialized;
+    replaceSearch(serialized);
+  };
+  const setQuery = (q: string) => update({ q, categoria });
+  const setCategory = (id: CategoryId | null) =>
+    update({ q: query, categoria: id });
+  const clearFilters = () => {
+    update({ q: '', categoria: null });
+    inputRef.current?.focus();
+  };
+  const showAllCategories = () => {
+    setCategory(null);
+    inputRef.current?.focus();
+  };
+
+  const matching = useMemo(() => searchTools(tools, query), [query]);
+  const counts = useMemo(() => countByCategory(matching), [matching]);
+  const filtered = categoria
+    ? matching.filter((tool) => tool.category === categoria)
+    : matching;
+  const activeCategory = categories.find((c) => c.id === categoria);
+  const hasFilters = query.trim() !== '' || categoria !== null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -49,24 +109,67 @@ export function Home() {
               {t.home.searchLabel}
             </label>
             <input
+              ref={inputRef}
               id="busca"
               type="search"
               className="input"
               placeholder={t.home.searchPlaceholder}
+              aria-keyshortcuts="/"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
         </div>
-        <p className="mt-3 text-xs text-muted" aria-live="polite">
-          {t.home.showing(filtered.length, tools.length)}
-        </p>
+        <div className="mt-5">
+          <CategoryChips
+            value={categoria}
+            counts={counts}
+            total={matching.length}
+            onChange={setCategory}
+          />
+        </div>
+        <div className="mt-3 flex min-h-6 flex-wrap items-center gap-x-4 gap-y-1">
+          <p className="m-0 text-xs text-muted" aria-live="polite">
+            {t.home.showing(
+              filtered.length,
+              tools.length,
+              activeCategory?.name,
+            )}
+          </p>
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="link cursor-pointer text-xs"
+            >
+              {t.home.clearFilters}
+            </button>
+          )}
+        </div>
 
         {filtered.length === 0 && (
-          <p className="mt-10 text-center text-muted">{t.home.empty}</p>
+          <div className="mt-10 text-center text-muted">
+            {activeCategory && matching.length > 0 ? (
+              <>
+                <p>
+                  {t.home.emptyInCategory(activeCategory.name, matching.length)}
+                </p>
+                <button
+                  type="button"
+                  onClick={showAllCategories}
+                  className="btn btn-ghost mt-4"
+                >
+                  {t.home.seeAllCategories}
+                </button>
+              </>
+            ) : (
+              <p>{t.home.empty}</p>
+            )}
+          </div>
         )}
 
         {categories.map((category) => {
+          if (categoria && category.id !== categoria) return null;
           const list = filtered.filter((tool) => tool.category === category.id);
           if (list.length === 0) return null;
           return (
