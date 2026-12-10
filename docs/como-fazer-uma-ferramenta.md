@@ -9,7 +9,8 @@ componente só desenha o corpo da ferramenta.
 ## Regras
 
 - **Tudo no navegador.** Nada de backend, nada de enviar dados do usuário para
-  terceiros. Única exceção já prevista: Idade do domínio (RDAP público).
+  terceiros. Exceções já previstas: Idade do domínio (RDAP público) e o
+  modo URL do Verificador de SEO (busca a página que a própria pessoa digitou).
 - **Português do Brasil** em toda a interface. Textos de interface podem ficar
   no próprio componente.
 - **Sistema métrico** sempre: metros, centímetros, quilos, gramas, litros,
