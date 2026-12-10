@@ -3,7 +3,7 @@
 Mais de 100 ferramentas gratuitas para o dia a dia, inspiradas no [Normal Tools](https://www.normaltools.com). Tudo roda no navegador: sem cadastro, sem instalar nada e sem enviar seus arquivos para servidor nenhum.
 
 - **Texto:** contador de palavras, número por extenso, comparador de textos, Markdown, legibilidade.
-- **Desenvolvimento:** JSON, YAML, XML, CSV, SQL, regex, JWT, hash, UUID, cron, CIDR, CSP, minificadores.
+- **Desenvolvimento:** JSON, YAML, XML, CSV, SQL, regex, JWT, hash, UUID, cron, CIDR, CSP, minificadores, verificador de SEO on-page.
 - **Design:** seletor de cores, paletas, gradientes, favicon, QR Code (com Pix).
 - **Arquivos:** imagens (converter, comprimir, recortar, redimensionar), PDF (juntar, dividir, extrato para CSV), PSD, DXF, STL e MP3 para MIDI.
 - **Dia a dia:** cozinha, calorias, notas e CR, aquário, piscina, frete, palete, gás, timer e cronômetro.
@@ -32,7 +32,10 @@ Sistema métrico e reais em tudo: metros, quilos, litros, °C e R$. Nada de pole
 
 O que você digita, cola ou arrasta para uma ferramenta fica no seu navegador. Não há backend, banco de dados, cookies de rastreamento nem envio de arquivos.
 
-A única exceção é a **Idade do domínio**: ela envia o domínio digitado ao RDAP público (`rdap.registro.br` para `.br`, `rdap.org` para o resto, com o bootstrap da IANA de reserva) para ler as datas de registro.
+São duas exceções, as duas só quando você pede:
+
+- **Idade do domínio:** envia o domínio digitado ao RDAP público (`rdap.registro.br` para `.br`, `rdap.org` para o resto, com o bootstrap da IANA de reserva) para ler as datas de registro.
+- **Verificador de SEO on-page, modo URL:** ao clicar em "Analisar", o navegador faz um `fetch` direto para o endereço que você digitou, sem proxy nem servidor nosso no meio. A maioria dos sites bloqueia essa leitura (CORS); aí a ferramenta pede para colar o HTML, que é analisado só no navegador. Nos modos "Colar HTML" e "Arquivo" nada sai do navegador.
 
 A Calculadora de CR guarda as disciplinas no `localStorage`, que fica só no seu navegador.
 
@@ -63,7 +66,7 @@ flowchart LR
     subgraph static["Site estático"]
         s3[("S3")]
         shell["index.js<br/>casca + catálogo"]
-        chunks["100 chunks<br/>um por ferramenta"]
+        chunks["101 chunks<br/>um por ferramenta"]
         libs["chunks de bibliotecas<br/>pdf-lib, pdfjs, prettier..."]
     end
 
@@ -74,6 +77,7 @@ flowchart LR
     end
 
     rdap[("RDAP público")]
+    site[("Site informado")]
 
     user --> cf --> s3
     s3 --> shell --> app
@@ -82,13 +86,14 @@ flowchart LR
     app --> workers
     app --> apis
     app -. "só Idade do domínio" .-> rdap
+    app -. "só Verificador de SEO, modo URL" .-> site
 
     classDef aws fill:#232f3e,stroke:#ff9900,color:#fff
     classDef db fill:#3b48cc,stroke:#1f2a8a,color:#fff
     classDef code fill:#1a1a2e,stroke:#a955ff,color:#e7ecf2
     classDef actor fill:#f4f4f5,stroke:#71717a,color:#111
     class cf aws
-    class s3,rdap db
+    class s3,rdap,site db
     class shell,chunks,libs,app,workers,apis code
     class user actor
 ```
@@ -104,7 +109,7 @@ Quase toda ferramenta desse tipo é uma conta, uma conversão de formato ou uma 
 
 ### Catálogo e rotas
 
-Tudo parte de `src/tools/catalog.ts`: a lista das 6 categorias e das 100 ferramentas, cada uma com `slug`, nome, descrição, categoria, glifo do card e palavras-chave para a busca.
+Tudo parte de `src/tools/catalog.ts`: a lista das 6 categorias e das 101 ferramentas, cada uma com `slug`, nome, descrição, categoria, glifo do card e palavras-chave para a busca.
 
 - A home lê o catálogo para montar as seções, a contagem e a busca. A busca ignora acentos e maiúsculas e olha nome, descrição e palavras-chave.
 - O roteador é mínimo, sobre a History API (`src/lib/router.ts`): `/` é a home e `/<slug>` é a ferramenta. Slug fora do catálogo cai no 404.
@@ -165,7 +170,7 @@ O resto usa APIs nativas: Canvas e `createImageBitmap` nas imagens, Web Audio no
 
 ### Kit compartilhado
 
-Para as 100 ferramentas terem a mesma cara, todas usam o mesmo kit:
+Para as 101 ferramentas terem a mesma cara, todas usam o mesmo kit:
 
 - `src/components/ui`: `Field`, `Panel`, `Stat`, `StatGrid`, `CopyButton`, `Segmented`, `FileDrop`.
 - Classes em `src/index.css`: `input`, `btn btn-primary`, `btn btn-ghost`, `gradient-text`, `gradient-border`, `link`.
@@ -225,7 +230,7 @@ Site estático em `us-east-1`: bucket S3 privado, lido pelo CloudFront via OAC. 
 
 O CloudFront também envia os headers de segurança: HSTS, `X-Frame-Options`, `Permissions-Policy` e uma CSP que só libera o próprio site, com duas folgas:
 
-- `connect-src https:`, porque a Idade do domínio consulta o RDAP e o `rdap.org` redireciona para o servidor de cada registro.
+- `connect-src https:`, porque a Idade do domínio consulta o RDAP e o `rdap.org` redireciona para o servidor de cada registro, e o modo URL do Verificador de SEO lê a página informada (só `https`).
 - `data:` e `blob:`, para prévias, arquivos gerados e workers.
 
 Assets com hash vão com cache de um ano (`immutable`); HTML, manifest, favicon e imagem Open Graph, com uma hora.
