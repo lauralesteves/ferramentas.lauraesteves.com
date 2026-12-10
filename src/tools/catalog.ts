@@ -408,6 +408,24 @@ export const tools: ToolMeta[] = [
       glyph: '301',
       keywords: ['301', 'redirecionamento', 'servidor'],
     },
+    {
+      slug: 'verificador-de-seo',
+      name: 'Verificador de SEO on-page',
+      description:
+        'Analise o HTML de uma página e veja nota, problemas e como corrigir cada um.',
+      glyph: 'SEO',
+      keywords: [
+        'seo',
+        'on-page',
+        'auditoria',
+        'meta',
+        'title',
+        'h1',
+        'canonical',
+        'open graph',
+        'json-ld',
+      ],
+    },
   ]),
 
   ...group('design', [
