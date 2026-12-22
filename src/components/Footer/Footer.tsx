@@ -17,6 +17,15 @@ export function Footer() {
           rel="noreferrer"
         >
           {t.footer.name}
+        </a>{' '}
+        {t.footer.at}{' '}
+        <a
+          href="https://enkicode.com.br"
+          target="_blank"
+          className="font-bold transition-opacity hover:opacity-80"
+          rel="noreferrer"
+        >
+          Enkicode
         </a>
       </p>
     </footer>
