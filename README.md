@@ -39,6 +39,8 @@ São duas exceções, as duas só quando você pede:
 
 A Calculadora de CR guarda as disciplinas no `localStorage`, que fica só no seu navegador.
 
+O site conta visitas com um [Umami](https://umami.is) próprio (`a.lauraesteves.com`), sem cookies: página aberta, origem da visita e dados gerais do navegador, como idioma e tamanho da tela. O que você digita nas ferramentas e na busca não entra na conta, e o Do Not Track é respeitado.
+
 ## Stack
 
 | Parte | Tecnologia |
@@ -230,10 +232,11 @@ Ideias de ferramentas e correções são bem-vindas, por issue ou PR. O passo a 
 
 Site estático em `us-east-1`: bucket S3 privado, lido pelo CloudFront via OAC. Uma CloudFront Function manda toda URL sem extensão (`/`, `/formatador-de-json`) para o `index.html`, e a SPA resolve a rota.
 
-O CloudFront também envia os headers de segurança: HSTS, `X-Frame-Options`, `Permissions-Policy` e uma CSP que só libera o próprio site, com duas folgas:
+O CloudFront também envia os headers de segurança: HSTS, `X-Frame-Options`, `Permissions-Policy` e uma CSP que só libera o próprio site, com três folgas:
 
 - `connect-src https:`, porque a Idade do domínio consulta o RDAP e o `rdap.org` redireciona para o servidor de cada registro, e o modo URL do Verificador de SEO lê a página informada (só `https`).
 - `data:` e `blob:`, para prévias, arquivos gerados e workers.
+- `script-src https://a.lauraesteves.com`, para o script do Umami.
 
 Assets com hash vão com cache de um ano (`immutable`); HTML, manifest, favicon e imagem Open Graph, com uma hora.
 
