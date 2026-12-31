@@ -118,10 +118,11 @@ Resources:
             Override: true
             # Everything runs in the browser. connect-src allows any https host because
             # Idade do domínio queries RDAP, and rdap.org redirects to each registry's server.
+            # a.lauraesteves.com serves the Umami tracker (page views, no cookies).
             # data:/blob: cover generated files, previews and workers; wasm for pdf.js decoders.
             ContentSecurityPolicy: >-
               default-src 'self';
-              script-src 'self' 'wasm-unsafe-eval';
+              script-src 'self' 'wasm-unsafe-eval' https://a.lauraesteves.com;
               style-src 'self' 'unsafe-inline';
               font-src 'self';
               img-src 'self' data: blob:;
